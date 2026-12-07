@@ -158,7 +158,7 @@ MODULE_SCOPE const char *TpoolInit(Tcl_Interp *interp);
   (ThreadSpecificData*)Tcl_GetThreadData((keyPtr),sizeof(ThreadSpecificData))
 #endif
 
-#ifdef TCL_QUEUE_ALERT_IF_EMPTY
+#if TCL_MAJOR_VERSION > 8
 static inline void
 ThreadQueueEvent(Tcl_ThreadId thrId, Tcl_Event *evPtr, Tcl_QueuePosition position) {
     Tcl_ThreadQueueEvent(thrId, evPtr, position|TCL_QUEUE_ALERT_IF_EMPTY);
