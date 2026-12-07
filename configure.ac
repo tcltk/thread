@@ -18,7 +18,7 @@ dnl	to configure the system for the local environment.
 #-----------------------------------------------------------------------
 
 dnl Don't forget to update the package version in lib/ttrace.tcl !
-AC_INIT([thread],[3.0.7])
+AC_INIT([thread],[3.0.8])
 
 #--------------------------------------------------------------------
 # Call TEA_INIT as the first TEA_ macro to set up initial vars.
