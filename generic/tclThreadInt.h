@@ -33,6 +33,9 @@
 #	pragma warning(disable:4267)
 #	pragma warning(disable:4996)
 #   endif
+#   if _MSC_VER < 1300
+#	define inline _inline
+#   endif
 #endif
 
 /*
