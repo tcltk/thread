@@ -18,6 +18,7 @@ package require thread
 
 tcltest::testConstraint chanTransfer               \
     [expr {$::tcl_platform(platform) == "unix"}]
+testConstraint tcl9 [expr {[package vsatisfies [package provide Tcl] 9.0]}]
 
 set dummy [makeFile dummyForTransfer dummyForTransfer]
 set tcltest::mainThread [thread::id]
@@ -1268,6 +1269,18 @@ test thread-bug-f32864afe3 {Hang in thread::eval -lock} -body {
     thread::eval -lock $mu {}
     thread::mutex destroy $mu ; # <- Bug f32864af hang
 } -result {}
+
+test thread-bug-531fa7c688 {thread events are file events} -body {
+    set ::result {}
+    thread::send -async [thread::id] {lappend ::result send}
+    # Like [update], but without file events
+    vwait -nofileevents -timeout 0
+    lappend ::result |
+    update
+    set ::result
+} -constraints tcl9 -cleanup {
+    unset -nocomplain ::result
+} -result {| send}
 
 removeFile dummyForTransfer
 ::tcltest::cleanupTests
